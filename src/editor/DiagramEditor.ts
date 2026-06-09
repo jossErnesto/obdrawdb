@@ -136,8 +136,10 @@ export class DiagramEditor {
 		this.attachCanvasEvents();
 		activeDocument.addEventListener("mousemove", this.boundMouseMove);
 		activeDocument.addEventListener("mouseup", this.boundMouseUp);
-		activeDocument.addEventListener("keydown", this.boundKeyDown);
-		activeDocument.addEventListener("keyup", this.boundKeyUp);
+
+		this.container.tabIndex = 0;
+		this.container.addEventListener("keydown", this.boundKeyDown);
+		this.container.addEventListener("keyup", this.boundKeyUp);
 
 		this.pushHistory();
 	}
@@ -170,8 +172,8 @@ export class DiagramEditor {
 	destroy(): void {
 		activeDocument.removeEventListener("mousemove", this.boundMouseMove);
 		activeDocument.removeEventListener("mouseup", this.boundMouseUp);
-		activeDocument.removeEventListener("keydown", this.boundKeyDown);
-		activeDocument.removeEventListener("keyup", this.boundKeyUp);
+		this.container.removeEventListener("keydown", this.boundKeyDown);
+    	this.container.removeEventListener("keyup", this.boundKeyUp);
 		this.container.empty();
 	}
 
